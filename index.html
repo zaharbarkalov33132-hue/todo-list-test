@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Список задач — To-Do List</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="card" aria-label="Список задач">
+      <header class="card-head">
+        <div>
+          <p class="eyebrow">Ежедневный фокус</p>
+          <h1>Список задач</h1>
+        </div>
+        <div class="progress-wrap" aria-live="polite">
+          <span id="progress-text" class="progress-text">0 из 0</span>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-wrap">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+        </div>
+      </header>
+
+      <form id="todo-form" class="add-form" novalidate>
+        <label class="sr-only" for="todo-input">Новая задача</label>
+        <input
+          id="todo-input"
+          class="todo-input"
+          type="text"
+          placeholder="Что нужно сделать?"
+          autocomplete="off"
+          maxlength="240"
+        />
+        <button type="submit" class="btn-add">Добавить</button>
+      </form>
+
+      <div class="toolbar">
+        <div class="filters" role="tablist" aria-label="Фильтр задач">
+          <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">
+            Все <span id="count-all" class="pill">0</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="active" role="tab" aria-selected="false">
+            Активные <span id="count-active" class="pill">0</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="done" role="tab" aria-selected="false">
+            Выполненные <span id="count-done" class="pill">0</span>
+          </button>
+        </div>
+
+        <button type="button" id="clear-done" class="btn-clear" hidden>Очистить выполненные</button>
+      </div>
+
+      <ul id="todo-list" class="todo-list" aria-live="polite"></ul>
+
+      <div id="empty-state" class="empty-state" hidden>
+        <p id="empty-title" class="empty-title">Пока задач нет</p>
+        <p id="empty-sub" class="empty-sub">Добавьте первую задачу выше — список сохранится автоматически.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
